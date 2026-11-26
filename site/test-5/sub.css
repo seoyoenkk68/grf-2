@@ -239,12 +239,6 @@
   }
 }
 
-@media (max-width: 1199px) {
-  .grf-sub .about-intro-br {
-    display: none;
-  }
-}
-
 .grf-sub .sub-image {
   margin: 0;
   overflow: hidden;
