@@ -1,0 +1,6 @@
+{
+  "name": "Golden Ribbon Family",
+  "description": "Golden Ribbon Family (test-5) pulled from seoyoenkk68/grf.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
