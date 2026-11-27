@@ -707,7 +707,8 @@
 
 .grf-page .section-partners-inner {
   box-sizing: border-box;
-  max-width: var(--page-frame-width);
+  width: 100%;
+  max-width: none;
   margin-inline: auto;
   padding-inline: var(--page-header-gutter);
 }
@@ -715,9 +716,13 @@
 .grf-page .section-partners-inner {
   --partners-gap: clamp(24px, 4vw, 72px);
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--partners-gap);
   padding-block: clamp(48px, 7vw, 100px);
+}
+.grf-page .section-partners-group + .section-partners-group {
+  padding-inline-start: 0;
+  border-inline-start: 0;
 }
 .grf-page .section-partners-group + .section-partners-group {
   padding-inline-start: var(--partners-gap);
@@ -744,7 +749,57 @@
   list-style: none;
 }
 .grf-page .section-partners-insurers {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 6px;
+}
+.grf-page .section-partners-group .partner-category {
+  margin: 18px 0 12px;
+  font-size: 17px;
+}
+.grf-page .section-partners-insurers.about-insurers + .partner-category {
+  margin-top: 28px;
+}
+.grf-page .section-partners-insurers.about-insurers > li {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px;
+  border: 0;
+  background: #fbf8f1;
+  text-align: left;
+  overflow-wrap: normal;
+}
+.grf-page .section-partners-insurers.about-insurers img {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  max-width: none;
+  padding: 2px;
+  box-sizing: border-box;
+}
+.grf-page .section-partners-insurers.about-insurers img[src*="samsung-life"],
+.grf-page .section-partners-insurers.about-insurers img[src*="meritz-wordmark"] {
+  flex-basis: 40px;
+  width: 40px;
+  padding: 0;
+}
+.grf-page .section-partners-insurers.about-insurers img[src*="metlife-wordmark"],
+.grf-page .section-partners-insurers.about-insurers img[src*="chubb-life"],
+.grf-page .section-partners-insurers.about-insurers img[src*="mirae-asset"] {
+  flex-basis: 48px;
+  width: 48px;
+  padding: 0;
+}
+.grf-page .section-partners-insurers.about-insurers .insurer-name {
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .grf-page .section-partners-charities {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -766,8 +821,10 @@
 }
 .grf-page .section-partners-logo img {
   display: block;
-  width: min(100%, 120px);
-  height: auto;
+  width: auto;
+  max-width: min(100%, 120px);
+  height: 32px;
+  object-fit: contain;
   mix-blend-mode: multiply;
 }
 .grf-page .section-partners-logo img[src$="meritz-fire.png"],
@@ -810,7 +867,7 @@
     padding-block: clamp(54px, 9vw, 72px);
   }
   .grf-page .section-partners-insurers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .grf-page .section-partners-list {
     column-gap: 12px;
