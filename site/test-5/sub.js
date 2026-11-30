@@ -15,6 +15,11 @@ document.querySelectorAll('.support-benefit-items > li').forEach((item, index) =
   preview.className = 'support-detail-preview';
   preview.id = `support-detail-preview-${index + 1}`;
   preview.setAttribute('aria-hidden', 'true');
+  if (item.dataset.previewImage) {
+    preview.style.backgroundImage = `url("${new URL(item.dataset.previewImage, document.baseURI).href}")`;
+    preview.style.backgroundPosition = 'center';
+    preview.style.backgroundSize = 'cover';
+  }
 
   item.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse') return;
@@ -53,11 +58,32 @@ if (applicationForm) {
   if (inquiryType && new URLSearchParams(window.location.search).get('type') === 'f-ocean') {
     inquiryType.value = 'f-ocean';
   }
-  applicationForm.addEventListener('submit', event => {
+  applicationForm.addEventListener('submit', async event => {
     event.preventDefault();
+    const submitButton = applicationForm.querySelector('.application-submit');
+    submitButton.disabled = true;
     status.hidden = false;
-    status.textContent = applicationForm.dataset.previewStatus
-      ?? '필수 항목을 확인했습니다. 미리보기에서는 지원서가 접수되지 않습니다.';
+    status.textContent = '전송 중입니다. 잠시만 기다려 주세요.';
+    try {
+      const response = await fetch(applicationForm.action, {
+        method: 'POST',
+        body: new FormData(applicationForm),
+        headers: { Accept: 'application/json' },
+      });
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error('서버가 메일 접수를 처리하지 못했습니다. PHP 서버에 게시한 뒤 이용해 주세요.');
+      }
+      if (!response.ok || !result.success) throw new Error(result.message || '전송하지 못했습니다.');
+      status.textContent = result.message;
+      applicationForm.reset();
+    } catch (error) {
+      status.textContent = error.message || '전송 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.';
+    } finally {
+      submitButton.disabled = false;
+    }
   });
   applicationForm.querySelector('.application-submit').disabled = false;
 }
